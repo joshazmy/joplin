@@ -234,6 +234,13 @@ const markdownUtils = {
 			}
 		}
 
+		// Escaped punctuation is moved to the private use area so that it isn't stripped as formatting, then restored
+		// at the end. Backslashes inside code spans are literal so these are left as-is.
+		const escapedCharOffset = 0xE000;
+		title = title.replace(/(`+).*?\1|\\([!-/:-@[-`{-~])/g, (match, _backticks, escapedChar: string) => {
+			return escapedChar ? String.fromCharCode(escapedCharOffset + escapedChar.charCodeAt(0)) : match;
+		});
+
 		title = title.replace(/<\/?(ins|del|mark|sub|sup)>/g, '');
 		title = title.replace(/!?\[([^\]]*)\]\(([^()\n]+(?:\([^()\n]*\)[^()\n]*)*)\)/g, (_match, text, url) => {
 			return text || url;
@@ -259,6 +266,7 @@ const markdownUtils = {
 		title = title.replace(/^(~{2,}|={2,})$/, '');
 		title = title.replace(/^[#>\-*`\s=]+/, '');
 		title = title.replace(/[#>\-*`\s=]+$/, '');
+		title = title.replace(/[\uE021-\uE07E]/g, c => String.fromCharCode(c.charCodeAt(0) - escapedCharOffset));
 		title = title.trim();
 		return title.substring(0, 80);
 	},

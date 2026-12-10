@@ -124,6 +124,11 @@ describe('markdownUtils2', () => {
 		['C# programming basics', 'C# programming basics'],
 		['Understanding a ~ b relationship', 'Understanding a ~ b relationship'],
 		['***~~***', ''],
+		['\\[2026-11-19\\] Note', '[2026-11-19] Note'],
+		['my\\_file\\_name \\*draft\\*', 'my_file_name *draft*'],
+		['\\# Not a heading \\-', '# Not a heading -'],
+		['1\\. Not a list', '1. Not a list'],
+		['Path `C:\\Temp\\` here', 'Path `C:\\Temp\\` here'],
 	])('should create a default note title from the note body (%j -> %j)', (body, expectedTitle) => {
 		expect(markdownUtils.titleFromBody(body)).toBe(expectedTitle);
 	});
